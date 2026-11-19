@@ -19,7 +19,7 @@ kindly `bin/lint` your code before you submit it!
 ### prerequisites
 
 you'll need:
-- ruby 3.4.4+ (i use [mise](https://mise.jdx.dev) to manage this)
+- ruby 3.4.13+ (i use [mise](https://mise.jdx.dev) to manage this)
 - node.js + yarn
 - postgres (see below)
 - imagemagick & libvips (image processing)

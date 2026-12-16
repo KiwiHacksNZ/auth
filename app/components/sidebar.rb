@@ -66,25 +66,19 @@ class Components::Sidebar < Components::Base
   end
 
   def render_mobile_toggle
-    button(class: "sidebar-toggle", onclick: safe("toggleSidebar()"), "aria-label": "Toggle sidebar") do
-      svg(
-        width: "24",
-        height: "24",
-        viewBox: "0 0 24 24",
-        fill: "none",
-        stroke: "currentColor",
-        stroke_width: "2.5",
-        stroke_linecap: "round",
-        stroke_linejoin: "round"
-      ) do |s|
-        s.line(x1: "4", y1: "6", x2: "20", y2: "6")
-        s.line(x1: "4", y1: "12", x2: "20", y2: "12")
-        s.line(x1: "4", y1: "18", x2: "20", y2: "18")
-      end
+    button(
+      type: "button",
+      class: "sidebar-toggle",
+      "aria-label": "Toggle sidebar",
+      "aria-controls": "sidebar",
+      "aria-expanded": "false"
+    ) do
+      inline_icon "menu", size: 36, class: "menu-icon"
+      inline_icon "view-close", size: 36, class: "close-icon"
     end
   end
 
-  def render_overlay = div(class: "sidebar-overlay", onclick: safe("toggleSidebar()"))
+  def render_overlay = div(class: "sidebar-overlay")
 
   def render_navigation
     div(class: "sidebar-nav") do
@@ -155,12 +149,24 @@ class Components::Sidebar < Components::Base
   def render_toggle_script
     script do
       raw safe <<~JS
-        function toggleSidebar() {
-          const sidebar = document.getElementById('sidebar');
-          const overlay = document.querySelector('.sidebar-overlay');
-          sidebar.classList.toggle('mobile-open');
-          overlay.classList.toggle('active');
-        }
+        (() => {
+          const toggle = document.querySelector('.sidebar-toggle');
+          const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+          const setOpen = (open) => {
+            toggle.setAttribute('aria-expanded', open);
+            document.querySelector('.main-content').inert = open;
+            toggle.focus({ preventScroll: true });
+          };
+
+          toggle.addEventListener('click', () => setOpen(!isOpen()));
+          document.querySelector('.sidebar-overlay').addEventListener('click', () => setOpen(false));
+          document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && isOpen()) setOpen(false);
+          });
+          window.matchMedia('(max-width: 768px)').addEventListener('change', () => {
+            if (isOpen()) setOpen(false);
+          });
+        })();
       JS
     end
   end

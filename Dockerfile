@@ -66,8 +66,8 @@ RUN --mount=type=cache,target=/var/cache/apt,sharing=locked \
 
 # libheif, built from source for a newer version than Debian ships.
 FROM build-deps AS libheif
-ARG LIBHEIF_VERSION=1.23.2
-ARG LIBHEIF_SHA256=1405ed070421459b569ff49deab109b7f1a30a447e72a9b20a4154f774634a44
+ARG LIBHEIF_VERSION=1.23.7
+ARG LIBHEIF_SHA256=90e389caad285ca4946461d56d1c115e56bcbb5141d9038050282af91064fbc7
 RUN cd /tmp && \
     curl -sL "https://github.com/strukturag/libheif/archive/refs/tags/v${LIBHEIF_VERSION}.tar.gz" -o /tmp/libheif.tar.gz && \
     echo "${LIBHEIF_SHA256} /tmp/libheif.tar.gz" | sha256sum -c - && \
@@ -145,7 +145,7 @@ COPY --from=libheif /usr/local/bin/heif-* /usr/local/bin/
 COPY --from=libheif /usr/local/include/libheif /usr/local/include/libheif
 RUN ldconfig
 
-# Restrictive ImageMagick policy: only allow JPEG, PNG, HEIC, WEBP, PDF
+# Restrictive ImageMagick policy: only allow JPEG, PNG, WEBP; all delegates disabled
 COPY config/imagemagick-policy.xml /etc/ImageMagick-6/policy.xml
 
 # Run as a non-root user for security. It owns only db, log, storage and tmp,

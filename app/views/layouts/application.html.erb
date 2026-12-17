@@ -21,10 +21,10 @@
   <div class="app-layout">
   <%= render Components::Sidebar.new(current_path: request.path) %>
   <div class="main-content">
-  <main class="container">
   <div class="mobile-brand">
     <%= render Components::Brand.new(identity: current_identity) %>
   </div>
+  <main class="container">
   <%= render "shared/flash" %>
   <span id="async_flash"></span>
     <%= yield %>

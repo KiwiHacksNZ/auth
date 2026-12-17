@@ -1,7 +1,7 @@
 source "https://rubygems.org"
 
 # Bundle edge Rails instead: gem "rails", github: "rails/rails", branch: "main"
-gem "rails", "~> 8.0.4"
+gem "rails", "~> 8.1.0"
 # Use postgresql as the database for Active Record
 gem "pg", "~> 1.6"
 # Use the Puma web server [https://github.com/puma/puma]
@@ -20,7 +20,8 @@ gem "bootsnap", require: false
 gem "thruster", require: false
 
 # Use Active Storage variants [https://guides.rubyonrails.org/active_storage_overview.html#transforming-images]
-gem "image_processing", "~> 1.14"
+gem "image_processing", "~> 2.2"
+gem "mini_magick", "~> 5.0"
 
 group :development, :test do
   # See https://guides.rubyonrails.org/debugging_rails_applications.html#debugging-with-the-debug-gem
@@ -73,8 +74,8 @@ gem "awesome_print", "~> 1.9"
 
 gem "active_storage_encryption", "~> 0.3.0"
 
-gem "doorkeeper", "~> 5.8"
-gem "doorkeeper-openid_connect", "~> 1.8"
+gem "doorkeeper", "~> 5.9"
+gem "doorkeeper-openid_connect", "~> 1.10"
 
 gem "aasm", "~> 5.5"
 
@@ -88,7 +89,7 @@ gem "hashid-rails", "~> 1.4"
 
 gem "public_activity", "~> 3.0"
 
-gem "paper_trail", "~> 16.0"
+gem "paper_trail", "~> 17.0"
 
 gem "ahoy_matey", "~> 5.4"
 gem "chartkick", "~> 5.2"
@@ -108,7 +109,7 @@ gem "valid_email2", github: "24c02/valid_email2"
 
 gem "rails_semantic_logger", "~> 4.19"
 
-gem "acts_as_paranoid", "~> 0.10.3"
+gem "acts_as_paranoid", "~> 0.11"
 
 gem "console1984", "~> 0.2.3"
 

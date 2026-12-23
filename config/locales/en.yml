@@ -128,7 +128,7 @@ en:
       complete_your_profile: Complete your profile
       phone_number:
         title: Add a phone number
-        description: Help packages reach you?
+        description: For important event updates via text
       mailing_address:
         title: Add a mailing address
         description: Help us send you stickers and swag!
